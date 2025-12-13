@@ -6,20 +6,23 @@ func main() {
 
 	var streaks []int
 
-	for {
-		fmt.Println("===================================")
-		fmt.Println("    QUITSTREAK TRACKER v1.0       ")
-		fmt.Println("===================================")
+	fmt.Println("===================================")
+	fmt.Println("    QUITSTREAK TRACKER v1.0.1(13.12.2025)       ")
+	fmt.Println("===================================")
 
-		// 1. Спрашиваем текущий стрик
+	for {
+
+		// Запрос винстриков
 		fmt.Print("Сколько дней ты уже держишься на ЭТОЙ попытке? (0 = срыв) ")
 		var current int
 		fmt.Scanln(&current)
 
-		// 2. Добавляем в историю
+		// Добавление записи
 		streaks = append(streaks, current)
 
-		// 3. Выводим всю историю
+		fmt.Printf("Теперь в истории %d попыток (len = %d, cap = %d) \n", len(streaks), len(streaks), cap(streaks))
+
+		// История
 		fmt.Println("\nТвоя полная история:")
 		for i, days := range streaks {
 			fmt.Printf("Попытка %d: %d дней", i+1, days)
@@ -32,7 +35,25 @@ func main() {
 			}
 		}
 
-		// 4. Статистика
+		successful := []int{}
+		for _, d := range streaks {
+			if d > 0 {
+				successful = append(successful, d)
+			}
+		}
+
+		if len(successful) > 0 {
+			sumSuccess := 0
+			for _, d := range successful {
+				sumSuccess += d
+			}
+			avgSuccess := float64(sumSuccess) / float64(len(streaks))
+			fmt.Printf("Среднее по успешным попыткам: %.1f дней - неплохой уровень!\n", avgSuccess)
+		} else {
+			fmt.Println("Пока ни одной успешной попытки :(")
+		}
+
+		// СТАТА
 		if len(streaks) > 0 {
 			max := 0
 			sum := 0
@@ -46,11 +67,9 @@ func main() {
 					breaks++
 				}
 			}
-			average := float64(sum) / float64(len(streaks))
 
 			fmt.Printf("\nСтатистика:\n")
 			fmt.Printf("Лучший стрик: %d дней\n", max)
-			fmt.Printf("Среднее: %.1f дней\n", average)
 			fmt.Printf("Срывов: %d\n", breaks)
 
 			// Жёсткая мотивашка
@@ -67,7 +86,7 @@ func main() {
 			}
 		}
 
-		// 5. Повтор?
+		// Повторяшка
 		fmt.Print("\nЕщё одна запись? (y/n): ")
 		var again string
 		fmt.Scanln(&again)
