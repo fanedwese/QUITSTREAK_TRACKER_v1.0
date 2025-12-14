@@ -1,14 +1,17 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"strconv"
+)
 
 func main() {
 
 	var streaks []int
 
-	fmt.Println("===================================")
-	fmt.Println("    QUITSTREAK TRACKER v1.0.1(13.12.2025)       ")
-	fmt.Println("===================================")
+	fmt.Println("================================================")
+	fmt.Println("    QUITSTREAK TRACKER v1.0.2(14.12.2025)       ")
+	fmt.Println("================================================")
 
 	for {
 
@@ -53,6 +56,28 @@ func main() {
 			fmt.Println("Пока ни одной успешной попытки :(")
 		}
 
+		backup := make([]int, len(streaks))
+		copy(backup, streaks)
+		fmt.Println("Сделал бэкап истории:", backup) // Вывод инфы о бэкапе
+
+		fmt.Println("Сколько последних попыток показать? (Введи число либо 'Н')")
+		var input string
+		fmt.Scanln(&input)
+		if input != "н" && input != "Н" && input != "n" && input != "N" {
+			n, err := strconv.Atoi(input)
+			if err != nil || n <= 0 {
+				fmt.Println("Не понял число, покажу все попытки")
+				n = len(streaks)
+			}
+			if n > len(streaks) {
+				n = len(streaks)
+			}
+
+			start := len(streaks) - n
+			lastN := streaks[start:]
+			fmt.Println("Последних", n, "попыток", lastN)
+		}
+
 		// СТАТА
 		if len(streaks) > 0 {
 			max := 0
@@ -87,10 +112,10 @@ func main() {
 		}
 
 		// Повторяшка
-		fmt.Print("\nЕщё одна запись? (y/n): ")
+		fmt.Print("\nЕщё одна запись? (д/н): ")
 		var again string
 		fmt.Scanln(&again)
-		if again != "y" && again != "Y" {
+		if again != "д" && again != "Д" {
 			fmt.Println("Удачи, брат! Держись. Завтра продолжим 🚀")
 			break
 		}
