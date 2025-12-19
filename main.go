@@ -10,7 +10,7 @@ func main() {
 	var streaks []int
 
 	fmt.Println("================================================")
-	fmt.Println("    QUITSTREAK TRACKER v1.0.2(14.12.2025)       ")
+	fmt.Println("    QUITSTREAK TRACKER v1.0.3(19.12.2025)       ")
 	fmt.Println("================================================")
 
 	for {
@@ -76,6 +76,20 @@ func main() {
 			start := len(streaks) - n
 			lastN := streaks[start:]
 			fmt.Println("Последних", n, "попыток", lastN)
+		}
+
+		fmt.Println("Хочешь удалить какую-то попытку по номеру? (введи номер попытки или 'Н')")
+		var dellInput string
+		fmt.Scanln(&dellInput)
+
+		if dellInput != "н" && dellInput != "Н" && dellInput != "n" && dellInput != "N" {
+			index, err := strconv.Atoi(dellInput)
+			if err == nil && index > 0 && index <= len(streaks) {
+				streaks = append(streaks[:index-1], streaks[index:]...)
+				fmt.Printf("Попытка %d удалена успешно! Теперь история попыток: %v\n", index, streaks)
+			} else {
+				fmt.Println("Ошибка удаления.\n Причина: Номер введен не правильно!\n История попыток сохранена. ")
+			}
 		}
 
 		// СТАТА
