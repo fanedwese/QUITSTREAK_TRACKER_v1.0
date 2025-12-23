@@ -2,12 +2,30 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"strconv"
+	"strings"
 )
 
 func main() {
 
 	var streaks []int
+
+	//Загрузка истории из файла
+	data, err := os.ReadFile("history.txt")
+
+	if err == nil && len(data) > 0 {
+		lines := strings.Split(string(data), "\n")
+		for _, line := range lines {
+			line = strings.TrimSpace(line) // Убрать пробелы
+			if line != "" {
+				num, err := strconv.Atoi(line)
+				if err == nil {
+					streaks = append(streaks, num)
+				}
+			}
+		}
+	}
 
 	fmt.Println("================================================")
 	fmt.Println("    QUITSTREAK TRACKER v1.0.3(19.12.2025)       ")
@@ -125,11 +143,23 @@ func main() {
 			}
 		}
 
+		var lines []string
+		for _, d := range streaks {
+			lines = append(lines, strconv.Itoa(d))
+		}
+		content := strings.Join(lines, "\n")
+		err = os.WriteFile("history.txt", []byte(content), 0644)
+		if err != nil {
+			fmt.Println("Ошибка сохранение файла", err)
+		} else {
+			fmt.Println("История сохранена в history.txt")
+		}
+
 		// Повторяшка
 		fmt.Print("\nЕщё одна запись? (д/н): ")
 		var again string
 		fmt.Scanln(&again)
-		if again != "д" && again != "Д" {
+		if again != "д" && again != "Д" && again != "y" && again != "Y" {
 			fmt.Println("Удачи, брат! Держись. Завтра продолжим 🚀")
 			break
 		}
