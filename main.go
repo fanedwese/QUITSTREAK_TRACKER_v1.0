@@ -28,7 +28,7 @@ func main() {
 	}
 
 	fmt.Println("================================================")
-	fmt.Println("    QUITSTREAK TRACKER v1.0.3(19.12.2025)       ")
+	fmt.Println("    QUITSTREAK TRACKER v1.0.4(23.12.2025)       ")
 	fmt.Println("================================================")
 
 	for {
